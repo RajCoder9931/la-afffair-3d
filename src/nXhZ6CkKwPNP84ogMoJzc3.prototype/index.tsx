@@ -39,7 +39,7 @@ const FRAME_TO_PAGE: Record<string, Page> = {
 export const viewport = 'web'
 
 export const args = {
-  unverifiedContent: 'flagged',
+  unverifiedContent: 'hidden',
 }
 
 export const argTypes = {
