@@ -4,7 +4,7 @@
  * which section each page holds and dish names printed on it, so guests can search.
  */
 
-const WP = 'https://laafffair.com/wp-content/uploads/2025/05'
+const A = `${import.meta.env.BASE_URL}assets/menu`
 
 export type MenuGroup = 'Starters' | 'Continental' | 'Asian' | 'Sizzlers' | 'Indian' | 'Dessert'
 
@@ -50,7 +50,7 @@ export const MENU_PAGES: MenuPage[] = [
 
 export function pageSrc(n: number, size: 'thumb' | 'full' = 'thumb') {
   const id = String(n).padStart(4, '0')
-  return size === 'thumb' ? `${WP}/Menu_page-${id}-430x600.jpg` : `${WP}/Menu_page-${id}-1101x1536.jpg`
+  return `${A}/${id}-${size === 'thumb' ? 'thumb' : 'full'}.jpg`
 }
 
 export const MENU_NOTE = 'Government taxes as applicable. We levy a 5% service charge.'
