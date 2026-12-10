@@ -83,7 +83,7 @@ export function Hero({ onMenu, onReserve }: { onMenu: () => void; onReserve: () 
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3, ease: EASE, delay: 0.45 }}
         style={reduce ? undefined : { x: plateX, y: plateY }}
-        className="absolute right-[6%] top-[18%] hidden w-[22%] max-w-[300px] lg:block"
+        className="absolute right-[5%] top-[20%] hidden w-[20%] max-w-[280px] xl:right-[6%] xl:w-[21%] xl:max-w-[300px] lg:block"
       >
         <div className="aspect-[3/4] overflow-hidden shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)]">
           <img src={REAL.rolls} alt="" className="h-full w-full object-cover" />
@@ -94,7 +94,7 @@ export function Hero({ onMenu, onReserve }: { onMenu: () => void; onReserve: () 
       {/* Copy */}
       <motion.div
         style={reduce ? undefined : { y: copyY, opacity: copyOpacity }}
-        className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-24 sm:px-10 sm:pb-28"
+        className="relative mx-auto flex h-full w-full max-w-7xl flex-col justify-end px-6 pb-24 sm:px-10 sm:pb-28"
       >
         <motion.p
           initial={reduce ? false : { opacity: 0 }}
@@ -105,8 +105,8 @@ export function Hero({ onMenu, onReserve }: { onMenu: () => void; onReserve: () 
           La Afffair · Cafe &amp; Lounge
         </motion.p>
 
-        <motion.h1 id="hero-title" style={reduce ? undefined : { x: typeX }} className="mt-6 font-serif font-light leading-[0.88] tracking-[-0.02em] text-ivory">
-          <span className="block text-[15vw] sm:text-[11vw] lg:text-[136px]">
+        <motion.h1 id="hero-title" style={reduce ? undefined : { x: typeX }} className="mt-6 max-w-full font-serif font-light leading-[0.9] tracking-[-0.02em] text-ivory lg:max-w-[60%] xl:max-w-[58%]">
+          <span className="block text-[15vw] sm:text-[11vw] lg:text-[clamp(64px,7.4vw,124px)]">
             {words.map((w, i) => (
               <span key={w} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
                 <motion.span
@@ -121,7 +121,7 @@ export function Hero({ onMenu, onReserve }: { onMenu: () => void; onReserve: () 
               </span>
             ))}
           </span>
-          <span className="block overflow-hidden pb-[0.08em] text-[15vw] sm:text-[11vw] lg:text-[136px]">
+          <span className="block overflow-hidden pb-[0.08em] text-[15vw] sm:text-[11vw] lg:text-[clamp(64px,7.4vw,124px)]">
             <motion.span
               className="inline-block italic text-gold"
               initial={reduce ? false : { y: '105%' }}
