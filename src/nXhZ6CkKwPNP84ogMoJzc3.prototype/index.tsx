@@ -20,9 +20,11 @@ const TITLES: Record<Page, string> = {
 }
 
 /** Deep links live in the hash, so they resolve on static hosting with no server rewrites. */
+const ALIASES: Record<string, Page> = { 'our-story': 'about', story: 'about', about: 'about', home: 'home', menu: 'menu', gallery: 'gallery', contact: 'contact' }
+
 function pageFromHash(): Page {
   const raw = window.location.hash.replace(/^#\/?/, '').split(/[?&]/)[0]
-  return (PAGES as string[]).includes(raw) ? (raw as Page) : 'home'
+  return ALIASES[raw] ?? 'home'
 }
 
 const FRAME_TO_PAGE: Record<string, Page> = {
