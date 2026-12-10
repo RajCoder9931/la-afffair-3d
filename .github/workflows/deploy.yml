@@ -15,7 +15,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q "$(ls -1 *.zip | sort -V | tail -1)" -d site
+        with:
+          fetch-depth: 50
+      - name: Pick the zip committed most recently
+        run: |
+          set -euo pipefail
+          ZIP=$(git log -1 --name-only --pretty=format: -- '*.zip' | head -1)
+          if [ -z "$ZIP" ]; then
+            echo "No zip in the latest commit that touched one"; exit 1
+          fi
+          echo "Building from $ZIP"
+          echo "ZIP=$ZIP" >> "$GITHUB_ENV"
+          unzip -q "$ZIP" -d site
       - uses: actions/setup-node@v4
         with:
           node-version: 22
