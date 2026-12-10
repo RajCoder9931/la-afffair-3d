@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Fetch La Afffair's own images and menu scans
+        run: node scripts/fetch-assets.mjs
       - name: Install
         run: npm install --no-audit --no-fund
       - name: Build
