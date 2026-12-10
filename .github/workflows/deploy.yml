@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q *.zip -d site
+      - run: unzip -q "$(ls -1 *.zip | sort -V | tail -1)" -d site
       - uses: actions/setup-node@v4
         with:
           node-version: 22
