@@ -15,34 +15,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 50
-      - name: Pick the zip committed most recently
-        run: |
-          set -euo pipefail
-          ZIP=$(git log -1 --name-only --pretty=format: -- '*.zip' | head -1)
-          if [ -z "$ZIP" ]; then
-            echo "No zip in the latest commit that touched one"; exit 1
-          fi
-          echo "Building from $ZIP"
-          echo "ZIP=$ZIP" >> "$GITHUB_ENV"
-          unzip -q "$ZIP" -d site
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: site/package-lock.json
-      - run: npm ci
-        working-directory: site
-      - run: npm run build
-        working-directory: site
+      - name: Install
+        run: npm install --no-audit --no-fund
+      - name: Build
+        run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
-      - run: touch out/.nojekyll
-        working-directory: site
+          BASE_PATH: /${{ github.event.repository.name }}/
+      - name: Static-host fallbacks
+        run: |
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site/out
+          path: dist
   deploy:
     needs: build
     runs-on: ubuntu-latest
