@@ -76,12 +76,22 @@ export default function Prototype(props: Props) {
   }, [])
 
   useEffect(() => {
-    const t = window.setTimeout(() => {
+    // The target section mounts with the new page, so try twice before giving up.
+    const jump = () => {
       const el = anchor ? document.getElementById(anchor) : null
-      if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
-      else window.scrollTo({ top: 0 })
-    }, 60)
-    return () => window.clearTimeout(t)
+      if (el) {
+        el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+        return true
+      }
+      return false
+    }
+    const timers = [
+      window.setTimeout(() => {
+        if (!jump()) window.scrollTo({ top: 0 })
+      }, 80),
+      window.setTimeout(() => jump(), 420),
+    ]
+    return () => timers.forEach(window.clearTimeout)
   }, [page, anchor, reduce])
 
   const shared = { onNavigate: navigate, unverifiedContent }
