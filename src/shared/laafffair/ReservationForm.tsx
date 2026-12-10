@@ -1,8 +1,12 @@
 import React, { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, MessageCircle, Phone } from 'lucide-react'
+import { ArrowRight, Mail, MessageCircle, Phone } from 'lucide-react'
 
 import { BUSINESS, whatsappLink } from './business'
+
+function mailtoLink(message: string) {
+  return `mailto:${BUSINESS.email}?subject=${encodeURIComponent('Table enquiry — La Afffair')}&body=${encodeURIComponent(message)}`
+}
 import { Cta } from './Cta'
 
 export type ReservationState = 'default' | 'errors' | 'sent'
@@ -35,7 +39,12 @@ export function ReservationForm({ initialState = 'default' }: { initialState?: R
     const found = validate(values)
     setErrors(found)
     if (Object.keys(found).length) return
-    window.open(whatsappLink(compose(values)), '_blank', 'noopener')
+    const message = compose(values)
+    const opened = window.open(whatsappLink(message), '_blank', 'noopener')
+    if (!opened) {
+      // Popup blocked: hand the same enquiry to email rather than pretending it went out.
+      window.location.href = mailtoLink(message)
+    }
     setSent(true)
   }
 
@@ -62,6 +71,9 @@ export function ReservationForm({ initialState = 'default' }: { initialState?: R
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Cta href={whatsappLink(compose(values))} external>
                 <MessageCircle size={14} /> Open WhatsApp again
+              </Cta>
+              <Cta variant="line" href={mailtoLink(compose(values))}>
+                <Mail size={14} /> Email it instead
               </Cta>
               <Cta variant="line" href={`tel:${BUSINESS.phones[0].tel}`}>
                 <Phone size={14} /> Call instead
@@ -108,7 +120,7 @@ export function ReservationForm({ initialState = 'default' }: { initialState?: R
             </Field>
             <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
               <p className="max-w-sm text-xs leading-relaxed text-smoke">
-                Sends your enquiry to our team on WhatsApp. Your table is confirmed once they reply.
+                Sends your enquiry to our team on WhatsApp, with email as a fallback. Your table is confirmed once they reply.
               </p>
               <Cta type="submit">
                 Send enquiry <ArrowRight size={14} className="transition-transform duration-150 group-hover:translate-x-0.5" />
